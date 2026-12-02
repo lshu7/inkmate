@@ -816,7 +816,24 @@ $('#btn-detail-heat').addEventListener('click', () => {
 });
 
 $('#btn-detail-flag').addEventListener('click', () => {
-  toast('已记下这条反馈，用来校准规则');
+  const cell = state.detailCell;
+  if (!cell) return;
+  const rec = {
+    ts: Date.now(),
+    pageId: state.currentPageId || null,
+    at: state.detailIndex,
+    char: cell.meta?.char || '',
+    score: cell.score,
+    subs: cell.subs || null,
+  };
+  try {
+    const arr = JSON.parse(localStorage.getItem('inkmate_flags') || '[]');
+    arr.push(rec);
+    localStorage.setItem('inkmate_flags', JSON.stringify(arr.slice(-300)));
+    toast('已记为待校准样本，只存在本机');
+  } catch {
+    toast('本机存储不可用，这条没记下');
+  }
 });
 
 $('#btn-detail-ai').addEventListener('click', () => requestAi());
@@ -949,6 +966,7 @@ $('#btn-save-settings').addEventListener('click', () => {
 $('#btn-clear-data').addEventListener('click', async () => {
   if (!confirm('确定清空本机全部练习记录？')) return;
   await clearPages();
+  try { localStorage.removeItem('inkmate_flags'); } catch { /* ignore */ }
   state.history = [];
   renderRecent();
   renderHistory();
