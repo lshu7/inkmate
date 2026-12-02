@@ -1,0 +1,15 @@
+{
+  "name": "inkmate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "书法陪练 InkMate — 拍一张练字照片，逐字得到结构批注",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

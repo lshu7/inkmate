@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2e9d9" />
+    <meta name="description" content="书法陪练 InkMate：拍一张《曹全碑》练字纸，逐字告诉你哪里写得好、哪里要改。" />
+    <title>书法陪练 · InkMate</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b0392c'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23f4ead8' font-family='serif'%3E墨%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main id="app">
+      <header class="topbar" id="topbar">
+        <button class="brand" id="brand-home" type="button" aria-label="回到首页">
+          <span class="seal" aria-hidden="true">墨</span>
+          <span class="brand-text">
+            <strong>书法陪练</strong>
+            <small>InkMate ·《曹全碑》</small>
+          </span>
+        </button>
+        <div class="top-actions">
+          <span class="sheet-pill" id="sheet-pill" hidden></span>
+          <button class="icon-btn" id="btn-settings" type="button" aria-label="设置">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L15 3.4h-4l-.3 2.6a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.3 2.6h4l.3-2.6a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="view-stack" id="view-stack">
+        <!-- ========== home ========== -->
+        <section class="view" id="view-home" data-view="home">
+          <div class="hero">
+            <p class="kicker">隶书 · 曹全碑</p>
+            <h1>拍下这一页，<br /><em>逐字</em>看哪里要改。</h1>
+            <p class="lede">
+              用模板纸写完，拍一张照片。本地比对《曹全碑》原碑字形，绿框标出值得保留的字，红圈指出重点修改的地方。
+            </p>
+            <div class="hero-actions">
+              <button class="btn primary" id="btn-upload-home" type="button">上传一页</button>
+              <button class="btn" id="btn-template-home" type="button">打印练习纸</button>
+            </div>
+            <p class="hero-note">一次一页 · 每页不超过 50 字 · 照片只留在本机</p>
+          </div>
+
+          <div class="home-sheet" id="home-sheet" hidden>
+            <div class="home-sheet-head">
+              <span class="tag">当前练习纸</span>
+              <button class="text-btn" id="btn-change-sheet" type="button">换一组</button>
+            </div>
+            <p class="home-sheet-title" id="home-sheet-title">第 1 张 · 君諱全字景完敦煌效穀人也</p>
+            <div class="home-sheet-strip" id="home-sheet-strip" aria-hidden="true"></div>
+          </div>
+
+          <div class="recent-block" id="recent-block" hidden>
+            <div class="block-head">
+              <h2>最近练习</h2>
+              <button class="text-btn" id="btn-all-history" type="button">全部</button>
+            </div>
+            <div class="recent-list" id="recent-list"></div>
+          </div>
+
+          <div class="how-block">
+            <h2>怎么用</h2>
+            <ol class="steps">
+              <li><b>打印</b><span>A4 模板纸，四角有定位标，每格淡印范字。</span></li>
+              <li><b>临写</b><span>一页写一组字，写完拍照或从相册选图。</span></li>
+              <li><b>点评</b><span>自动拉正纸面、逐字比对，点任意字看细部。</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ========== template ========== -->
+        <section class="view" id="view-template" data-view="template" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="home" aria-label="返回">←</button>
+            <div>
+              <h1>生成练习纸</h1>
+              <p>选一组字，打印 A4 纸，写完再回来上传。</p>
+            </div>
+          </div>
+
+          <div class="sheet-controls">
+            <label class="field">
+              <span>从第几个字开始</span>
+              <select id="sheet-start"></select>
+            </label>
+            <label class="field">
+              <span>这一页写几个字</span>
+              <select id="sheet-count">
+                <option value="20" selected>20 字（4 × 5）</option>
+                <option value="30">30 字（5 × 6）</option>
+                <option value="50">50 字（7 × 8，上限）</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="sheet-preview-wrap">
+            <div class="sheet-preview" id="sheet-preview" aria-label="练习纸预览"></div>
+            <p class="sheet-preview-note" id="sheet-preview-note">四角黑色方块是定位标，拍照时请完整入镜。</p>
+            <p class="source-note">原碑后段（第 24–26 页）拓本有残损，个别范字缺笔；末九字「中平二年十月丙辰造」此本未收字形。</p>
+          </div>
+
+          <div class="char-preview" id="char-preview"></div>
+
+          <div class="view-actions sticky-actions">
+            <button class="btn primary" id="btn-print" type="button">打印 / 另存 PDF</button>
+            <button class="btn" id="btn-use-sheet" type="button">已打印，去上传</button>
+          </div>
+        </section>
+
+        <!-- ========== capture ========== -->
+        <section class="view" id="view-capture" data-view="capture" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="home" aria-label="返回">←</button>
+            <div>
+              <h1>上传这一页</h1>
+              <p id="capture-sub">一次一页，最多 50 字。请让四角定位标完整入镜。</p>
+            </div>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept="image/*" hidden />
+            <div class="dropzone-inner" id="dropzone-empty">
+              <div class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 32" width="46" height="32">
+                  <rect x="1" y="1" width="46" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                  <circle cx="24" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                  <circle cx="24" cy="16" r="3" fill="currentColor"/>
+                </svg>
+              </div>
+              <p><b>拍照</b>或从相册选一张</p>
+              <span>支持 JPG / PNG / HEIC 导出的图片</span>
+              <div class="drop-actions">
+                <button class="btn primary" id="btn-pick-camera" type="button">打开相机</button>
+                <button class="btn" id="btn-pick-album" type="button">从相册选</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="capture-stage" id="capture-stage" hidden>
+            <div class="photo-wrap" id="photo-wrap">
+              <img id="photo-img" alt="待点评的练习纸照片" />
+              <svg class="corner-layer" id="corner-layer" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+              <div class="corner-hint" id="corner-hint">拖动四角，对准纸上的黑色定位标</div>
+            </div>
+            <p class="detect-status" id="detect-status"></p>
+            <div class="view-actions sticky-actions">
+              <button class="btn" id="btn-repick" type="button">重选照片</button>
+              <button class="btn primary" id="btn-analyze" type="button">开始点评</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== analyzing ========== -->
+        <section class="view analyzing" id="view-analyzing" data-view="analyzing" hidden>
+          <div class="analyze-inner">
+            <div class="ink-loader" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h1 id="analyze-title">正在校正纸面</h1>
+            <p id="analyze-sub">找到四角 · 拉正纸面 · 切分字格</p>
+            <div class="progress"><i id="analyze-bar"></i></div>
+          </div>
+        </section>
+
+        <!-- ========== result ========== -->
+        <section class="view" id="view-result" data-view="result" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="home" aria-label="返回">←</button>
+            <div>
+              <h1 id="result-title">第 1 张 ·《曹全碑》批注</h1>
+              <p id="result-sub">共 20 字 · 4 字值得保留 · 5 字重点修改</p>
+            </div>
+            <div class="result-score" id="result-score"><b>--</b><span>总评</span></div>
+          </div>
+
+          <div class="result-legend">
+            <span><i class="lg good"></i>绿框：值得保留</span>
+            <span><i class="lg mid"></i>黄标：还能更好</span>
+            <span><i class="lg low"></i>红圈：重点修改</span>
+          </div>
+
+          <div class="result-sheet">
+            <canvas id="result-canvas" aria-label="带批注的练习纸"></canvas>
+            <div class="result-overlay" id="result-overlay"></div>
+          </div>
+
+          <div class="notes-block">
+            <div class="block-head">
+              <h2>按严重度</h2>
+              <span class="notes-count" id="notes-count"></span>
+            </div>
+            <ol class="notes" id="notes"></ol>
+            <p class="empty-note" id="result-empty" hidden>这一页还没有可用的字。换一张照片试试，或检查四角是否对准。</p>
+          </div>
+
+          <div class="view-actions sticky-actions">
+            <button class="btn" id="btn-result-home" type="button">回首页</button>
+            <button class="btn primary" id="btn-result-new" type="button">再传一页</button>
+          </div>
+        </section>
+
+        <!-- ========== detail ========== -->
+        <section class="view" id="view-detail" data-view="detail" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="result" aria-label="返回">←</button>
+            <div>
+              <h1><span id="detail-char">奉</span><small id="detail-meta">fèng · 8 画</small></h1>
+              <p id="detail-verdict">撇捺舒展</p>
+            </div>
+            <div class="result-score" id="detail-score"><b>--</b><span>单字</span></div>
+          </div>
+
+          <div class="compare">
+            <figure class="glyph-box">
+              <canvas id="detail-user" width="300" height="300"></canvas>
+              <figcaption>你的字</figcaption>
+            </figure>
+            <figure class="glyph-box">
+              <canvas id="detail-ref" width="300" height="300"></canvas>
+              <figcaption>原碑</figcaption>
+            </figure>
+            <figure class="glyph-box" id="detail-heat-box">
+              <canvas id="detail-heat" width="300" height="300"></canvas>
+              <figcaption>叠合偏差</figcaption>
+            </figure>
+          </div>
+          <div class="heat-legend" id="heat-legend" hidden>
+            <span><i class="red"></i>多出的墨</span>
+            <span><i class="blue"></i>缺少的位置</span>
+            <span><i class="jade"></i>贴合</span>
+          </div>
+
+          <div class="bars" id="detail-bars">
+            <div class="bar"><span>结体</span><i><b></b></i><em>--</em></div>
+            <div class="bar"><span>笔画</span><i><b></b></i><em>--</em></div>
+            <div class="bar"><span>布白</span><i><b></b></i><em>--</em></div>
+          </div>
+
+          <div class="detail-notes" id="detail-notes"></div>
+
+          <div class="detail-actions">
+            <button class="btn" id="btn-detail-ref" type="button">看原碑</button>
+            <button class="btn" id="btn-detail-heat" type="button">叠合偏差</button>
+            <button class="btn" id="btn-detail-ai" type="button">AI 点评</button>
+            <button class="btn ghost" id="btn-detail-flag" type="button">不像我的问题</button>
+          </div>
+          <div class="ai-box" id="ai-box" hidden>
+            <div class="ai-head"><span>豆包点评</span><button class="text-btn" id="ai-close" type="button">收起</button></div>
+            <div class="ai-body" id="ai-body"></div>
+          </div>
+        </section>
+
+        <!-- ========== history ========== -->
+        <section class="view" id="view-history" data-view="history" hidden>
+          <div class="view-head">
+            <div>
+              <h1>练习记录</h1>
+              <p>照片与评分只存在这台设备上。</p>
+            </div>
+          </div>
+          <div class="history-list" id="history-list"></div>
+          <p class="empty-note" id="history-empty" hidden>还没有记录。先打印一张练习纸，写完传上来。</p>
+        </section>
+
+        <!-- ========== settings ========== -->
+        <section class="view" id="view-settings" data-view="settings" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="home" aria-label="返回">←</button>
+            <div>
+              <h1>设置</h1>
+              <p>全部设置只保存在本机浏览器。</p>
+            </div>
+          </div>
+
+          <div class="setting-block">
+            <h2>豆包 AI 点评</h2>
+            <p class="setting-desc">
+              可选。填入火山方舟的 API Key 后，单字详情里可以请求一段更细的点评。不填也能用全部本地评分功能。
+            </p>
+            <label class="field">
+              <span>API Key</span>
+              <input id="set-ark-key" type="password" autocomplete="off" placeholder="ark-..." />
+            </label>
+            <label class="field">
+              <span>模型 / 推理接入点</span>
+              <input id="set-ark-model" type="text" autocomplete="off" placeholder="ep-2024... 或 doubao-1.5-vision-pro-32k" />
+            </label>
+            <label class="field">
+              <span>接口地址</span>
+              <input id="set-ark-url" type="text" autocomplete="off" value="https://ark.cn-beijing.volces.com/api/v3/chat/completions" />
+            </label>
+            <button class="btn" id="btn-save-settings" type="button">保存设置</button>
+          </div>
+
+          <div class="setting-block">
+            <h2>本地数据</h2>
+            <p class="setting-desc">练习记录（含照片）保存在 IndexedDB；清除后不可恢复。</p>
+            <button class="btn danger" id="btn-clear-data" type="button">清空全部练习记录</button>
+          </div>
+
+          <div class="setting-block about">
+            <h2>关于</h2>
+            <p class="setting-desc">
+              书法陪练 InkMate · v1.0<br />
+              范字取自《曹全碑》拓本（东京大学图书馆藏，CC BY 4.0），共收 840 字字形，全碑 849 字原文已存于本机字库。<br />
+              评分在浏览器本地完成，照片不会离开设备。
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <nav class="tabbar" id="tabbar" aria-label="主导航">
+        <button type="button" data-tab="home" class="active"><span>练习</span></button>
+        <button type="button" data-tab="history"><span>记录</span></button>
+        <button type="button" data-tab="settings"><span>设置</span></button>
+      </nav>
+    </main>
+
+    <div class="print-root" id="print-root" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

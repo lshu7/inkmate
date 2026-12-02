@@ -1,0 +1,748 @@
+<title>InkMate 设计方案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  :root {
+    --paper: #f4ecdd;
+    --paper-2: #ece0ca;
+    --card: #fbf6ea;
+    --ink: #1b1714;
+    --ink-2: #4a3f35;
+    --muted: #8b7a63;
+    --line: rgba(74, 58, 40, 0.18);
+    --line-2: rgba(74, 58, 40, 0.34);
+    --seal: #b0392c;
+    --seal-dark: #8d2b20;
+    --seal-wash: rgba(176, 57, 44, 0.1);
+    --jade: #2f6b4a;
+    --ochre: #a8712a;
+    --font-serif: "Noto Serif SC", "Songti SC", serif;
+    --font-sans: "Noto Sans SC", "PingFang SC", sans-serif;
+    --font-brush: "Ma Shan Zheng", "Noto Serif SC", serif;
+  }
+
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    padding: 0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right));
+    background:
+      radial-gradient(circle at 16% 8%, rgba(255, 255, 255, 0.6), transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(150, 116, 74, 0.14), transparent 55%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+  }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 0 96px; }
+
+  /* ---------- hero ---------- */
+  .hero { border-bottom: 1px solid var(--line-2); padding-bottom: 34px; }
+  .kicker {
+    margin: 0 0 18px;
+    color: var(--seal);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  h1 .en {
+    display: inline-block;
+    margin-left: 14px;
+    color: var(--muted);
+    font-family: var(--font-serif);
+    font-size: 0.32em;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    vertical-align: 0.5em;
+  }
+  .lede {
+    max-width: 34em;
+    margin: 22px 0 0;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.9;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chip {
+    padding: 5px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .chip.seal { border-color: var(--seal); color: var(--seal-dark); background: var(--seal-wash); }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .sec-no { color: var(--seal); font-family: var(--font-serif); font-size: 12px; letter-spacing: 0.18em; }
+  h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: 0.04em; }
+  .sec-note { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
+  p { margin: 16px 0 0; color: var(--ink-2); font-size: 14.5px; }
+
+  h3 { margin: 34px 0 10px; font-family: var(--font-serif); font-size: 16px; letter-spacing: 0.06em; }
+
+  /* ---------- flow ---------- */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+  .step {
+    position: relative;
+    padding: 18px 16px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .step em {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--seal);
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .step b { display: block; font-size: 14px; letter-spacing: 0.08em; }
+  .step span { display: block; margin-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+  @media (max-width: 720px) { .flow { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- phones ---------- */
+  .screens { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-top: 34px; }
+  .screen-block { width: 286px; }
+  .phone {
+    width: 286px;
+    padding: 7px;
+    border-radius: 32px;
+    background: #221d18;
+    box-shadow: 0 26px 50px -30px rgba(45, 30, 16, 0.7), inset 0 0 0 1px rgba(255, 235, 210, 0.12);
+  }
+  .screen {
+    position: relative;
+    height: 566px;
+    overflow: hidden;
+    border-radius: 25px;
+    background: var(--paper);
+    font-size: 11px;
+  }
+  .screen-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px 9px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+  .screen-top b { color: var(--ink); font-family: var(--font-serif); font-size: 11px; letter-spacing: 0.1em; }
+  .caption { margin: 12px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+  .caption b { display: block; color: var(--ink); font-size: 12.5px; letter-spacing: 0.06em; }
+
+  /* screen 1: capture */
+  .capture { padding: 14px; }
+  .shot-frame {
+    position: relative;
+    padding: 10px;
+    background: #e6d9c2;
+    border: 1px solid var(--line-2);
+    transform: rotate(-1.6deg);
+  }
+  .mini-sheet {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fbf6ea;
+    border-top: 1px solid rgba(74, 58, 40, 0.2);
+    border-left: 1px solid rgba(74, 58, 40, 0.2);
+  }
+  .mini-sheet i {
+    aspect-ratio: 1;
+    border-right: 1px solid rgba(74, 58, 40, 0.2);
+    border-bottom: 1px solid rgba(74, 58, 40, 0.2);
+    color: rgba(27, 23, 20, 0.24);
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-style: normal;
+    display: grid;
+    place-items: center;
+  }
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--seal);
+  }
+  .corner.tl { left: 3px; top: 3px; border-right: 0; border-bottom: 0; }
+  .corner.tr { right: 3px; top: 3px; border-left: 0; border-bottom: 0; }
+  .corner.bl { left: 3px; bottom: 3px; border-right: 0; border-top: 0; }
+  .corner.br { right: 3px; bottom: 3px; border-left: 0; border-top: 0; }
+  .capture-note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 14px;
+    padding: 10px 11px;
+    background: var(--card);
+    border-left: 2px solid var(--seal);
+    color: var(--ink-2);
+    font-size: 10.5px;
+    line-height: 1.65;
+  }
+  .capture-cta {
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--seal);
+    color: #f8eeda;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+
+  /* screen 2: result */
+  .result { display: flex; flex-direction: column; height: 100%; }
+  .sheet-wrap { padding: 10px 10px 0; }
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(74, 58, 40, 0.22);
+    border-left: 1px solid rgba(74, 58, 40, 0.22);
+    background: #fcf7ec;
+  }
+  .cell {
+    position: relative;
+    aspect-ratio: 1;
+    border-right: 1px solid rgba(74, 58, 40, 0.22);
+    border-bottom: 1px solid rgba(74, 58, 40, 0.22);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 700;
+    color: #241d18;
+  }
+  .cell .ok {
+    position: absolute;
+    right: -7px;
+    top: -7px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--jade);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    display: grid;
+    place-items: center;
+    z-index: 3;
+  }
+  .cell .num {
+    position: absolute;
+    left: -8px;
+    top: -8px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--seal);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 9px;
+    display: grid;
+    place-items: center;
+    z-index: 3;
+  }
+  .cell .ring {
+    position: absolute;
+    inset: 16% -8% 16% -8%;
+    border: 2px solid var(--seal);
+    border-radius: 50%;
+    transform: rotate(-10deg);
+    z-index: 2;
+  }
+  .cell .frame {
+    position: absolute;
+    inset: 12%;
+    border: 2px solid var(--jade);
+    clip-path: polygon(0 0, 26% 0, 26% 8%, 8% 8%, 8% 26%, 0 26%, 0 74%, 8% 74%, 8% 92%, 26% 92%, 26% 100%, 0 100%, 0 0,
+      100% 0, 100% 26%, 92% 26%, 92% 8%, 74% 8%, 74% 0, 100% 0, 100% 100%,
+      74% 100%, 74% 92%, 92% 92%, 92% 74%, 100% 74%, 100% 100%, 0 100%, 0 74%, 8% 74%, 8% 92%, 26% 92%, 26% 100%);
+    z-index: 2;
+  }
+  .review {
+    margin-top: 10px;
+    flex: 1;
+    background: var(--card);
+    border-top: 1px solid var(--line-2);
+    padding: 11px 12px 12px;
+    overflow: hidden;
+  }
+  .review-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .review-head b { font-family: var(--font-serif); font-size: 12px; letter-spacing: 0.04em; }
+  .review-head em { color: var(--seal); font-family: var(--font-serif); font-size: 22px; font-style: normal; font-weight: 900; }
+  .legend { display: flex; gap: 12px; margin-top: 5px; color: var(--muted); font-size: 8.5px; }
+  .legend i { display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; }
+  .legend .g { background: var(--jade); }
+  .legend .r { background: var(--seal); }
+  .notes { margin: 9px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .notes li { display: flex; gap: 7px; font-size: 10px; line-height: 1.55; color: var(--ink-2); }
+  .notes li b {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--seal);
+    color: #fff;
+    font-size: 8px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+  .notes li span b { display: inline; width: auto; height: auto; background: none; color: var(--ink); border-radius: 0; font-size: inherit; margin: 0; }
+  .review-foot { margin: 10px 0 0; padding-top: 7px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 8.5px; letter-spacing: 0.05em; }
+
+  .recent { margin-top: 16px; }
+  .recent-title { color: var(--muted); font-size: 9px; letter-spacing: 0.16em; }
+  .recent-row { display: flex; align-items: center; gap: 9px; margin-top: 7px; padding: 7px 8px; background: var(--card); border: 1px solid var(--line); }
+  .recent-row i { width: 26px; height: 32px; background: #fcf7ec; border: 1px solid var(--line-2); display: grid; place-items: center; font-style: normal; font-family: var(--font-serif); font-size: 15px; color: rgba(27,23,20,.45); }
+  .recent-row span { font-size: 9.5px; color: var(--muted); }
+  .recent-row b { margin-left: auto; color: var(--seal); font-family: var(--font-serif); font-size: 15px; }
+
+  /* screen 3: detail */
+  .detail { padding: 12px 13px; }
+  .detail-head { display: flex; align-items: baseline; gap: 8px; }
+  .detail-head b { font-family: var(--font-serif); font-size: 17px; }
+  .detail-head span { color: var(--muted); font-size: 9.5px; letter-spacing: 0.08em; }
+  .detail-head em { margin-left: auto; color: var(--seal); font-family: var(--font-serif); font-size: 26px; font-style: normal; font-weight: 900; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .glyph-box { position: relative; aspect-ratio: 1; background: #fcf7ec; border: 1px solid var(--line-2); display: grid; place-items: center; }
+  .glyph-box i { position: absolute; inset: 0; background-image: linear-gradient(90deg, transparent 49.6%, rgba(74,58,40,.12) 49.6% 50.4%, transparent 50.4%), linear-gradient(0deg, transparent 49.6%, rgba(74,58,40,.12) 49.6% 50.4%, transparent 50.4%); }
+  .glyph-box span { position: relative; font-family: var(--font-serif); font-size: 44px; font-weight: 700; }
+  .glyph-box.user span { color: #2a231d; }
+  .glyph-box.ref span { color: rgba(27, 23, 20, 0.3); }
+  .glyph-box small { position: absolute; left: 5px; bottom: 3px; color: var(--muted); font-size: 8px; letter-spacing: 0.06em; }
+  .heat { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, rgba(176,57,44,.45), rgba(176,57,44,.12) 55%, transparent 70%); }
+  .bars { margin-top: 11px; display: grid; gap: 5px; }
+  .bar { display: grid; grid-template-columns: 26px 1fr 22px; align-items: center; gap: 6px; font-size: 8.5px; color: var(--muted); }
+  .bar i { height: 3px; background: rgba(74, 58, 40, 0.14); position: relative; }
+  .bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 50%); background: var(--jade); }
+  .bar.mid i::after { background: var(--ochre); }
+  .bar.low i::after { background: var(--seal); }
+  .bar em { font-style: normal; color: var(--ink-2); text-align: right; }
+  .detail-note {
+    margin-top: 11px;
+    padding: 9px 10px;
+    background: var(--card);
+    border-left: 2px solid var(--seal);
+    font-size: 9.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .detail-note b { color: var(--ink); }
+  .swatches { display: flex; gap: 10px; margin-top: 8px; color: var(--muted); font-size: 8.5px; }
+  .swatches i { display: inline-block; width: 8px; height: 8px; margin-right: 3px; border-radius: 2px; }
+  .swatches .red { background: var(--seal); }
+  .swatches .blue { background: #5b7fa8; }
+  .swatches .jade { background: var(--jade); }
+  .detail-actions { display: flex; gap: 7px; margin-top: 12px; }
+  .detail-actions span { flex: 1; padding: 9px 4px; border: 1px solid var(--line-2); text-align: center; font-size: 9.5px; letter-spacing: 0.06em; color: var(--ink-2); }
+  .detail-actions span:first-child { border-color: var(--seal); color: var(--seal-dark); }
+
+  /* ---------- tables ---------- */
+  .table-wrap { margin-top: 20px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+  th { color: var(--muted); font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; border-bottom-color: var(--line-2); }
+  td b { font-weight: 700; }
+  td.small { color: var(--muted); font-size: 12px; }
+  .weight { color: var(--seal-dark); font-family: var(--font-serif); font-size: 15px; font-weight: 700; }
+
+  /* ---------- callouts ---------- */
+  .callout {
+    display: grid;
+    gap: 4px;
+    margin-top: 22px;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--seal);
+  }
+  .callout b { font-size: 13px; letter-spacing: 0.06em; }
+  .callout p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+  /* ---------- pipeline ---------- */
+  .pipe { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 24px; }
+  .pipe div {
+    position: relative;
+    padding: 12px 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    text-align: center;
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+  .pipe div b { display: block; font-size: 11px; }
+  .pipe div:nth-child(1) { border-top: 2px solid var(--ink-2); }
+  .pipe div:nth-child(6) { border-top: 2px solid var(--ochre); }
+  .pipe div:nth-child(7) { border-top: 2px solid var(--seal); }
+  @media (max-width: 860px) { .pipe { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- arch ---------- */
+  .arch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+  .arch div { padding: 14px 14px 13px; background: var(--card); border: 1px solid var(--line); }
+  .arch b { display: block; font-size: 12.5px; letter-spacing: 0.06em; }
+  .arch span { display: block; margin-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+  @media (max-width: 720px) { .arch { grid-template-columns: 1fr; } }
+
+  /* ---------- lists ---------- */
+  ul.plain { margin: 14px 0 0; padding-left: 18px; }
+  ul.plain li { margin-top: 8px; color: var(--ink-2); font-size: 13.5px; line-height: 1.75; }
+  ul.plain li b { color: var(--ink); }
+
+  .decisions { display: grid; gap: 10px; margin-top: 22px; }
+  .decision {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .decision em { color: var(--seal); font-family: var(--font-serif); font-size: 18px; font-style: normal; font-weight: 900; }
+  .decision b { font-size: 13.5px; }
+  .decision p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2); }
+  .decision .rec { color: var(--seal-dark); font-weight: 700; }
+
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line-2); color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .seal-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 30px; height: 30px;
+    background: var(--seal);
+    color: #f6ecd8;
+    border-radius: 4px;
+    font-family: var(--font-brush);
+    font-size: 18px;
+  }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">产品设计方案 · v1 · 已实现</p>
+    <h1>书法陪练<span class="en">INKMATE</span></h1>
+    <p class="lede">
+      手机拍一张练字照片，逐个字告诉你：哪些写得好，哪些要改，问题出在哪儿。
+      首版聚焦隶书《曹全碑》，全部评价在本地完成，照片不上传。
+    </p>
+    <div class="chips">
+      <span class="chip seal">手机网页 · 可加到主屏</span>
+      <span class="chip">离线可用</span>
+      <span class="chip">楷隶通用架构</span>
+      <span class="chip">v1：曹全碑 840 字形</span>
+      <span class="chip">一页一传 · 最多 50 字</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>范围与边界</h2></div>
+    <p>这一版只解决一件事：<b>拍下自己写的字，得到逐字的、看得懂的结构建议</b>。不做笔法气韵的玄学判断，不做老师替代品。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>做</th><th>暂不做</th><th>为后续预留</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>模板纸上拍照 / 相册上传<br />一次一页，每页最多 50 字<br />自动找角标、拉正纸面<br />逐字打分 + 整页批注<br />单字详情：对比、偏差、指标</td>
+            <td class="small">笔法（提按、中锋）评分<br />自由拍摄任意纸面<br />视频 / 实时摄像头指导</td>
+            <td class="small">书体扩展：楷、行<br />更多碑帖字库<br />可选 AI 深度点评接口</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>为什么先做模板纸</b>
+      <p>自由拍照时，格子线、纸张倾斜、光照都会影响切字与对齐，错误率会直接毁掉评分可信度。用我们提供的 A4 模板（四角定位标 + 淡印范字），校正和切格几乎不会出错，v2 再放开自由拍摄。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>核心流程</h2></div>
+    <p>四步，一屏一步，手机上单手可完成。</p>
+    <div class="flow">
+      <div class="step"><em>拍</em><b>拍照 / 上传</b><span>用模板纸写完后拍照，或从相册选</span></div>
+      <div class="step"><em>正</em><b>校正纸面</b><span>自动识别四角与格子，可手动微调</span></div>
+      <div class="step"><em>评</em><b>本地比对</b><span>逐字切分、对齐范字、计算指标</span></div>
+      <div class="step"><em>看</em><b>批注与详情</b><span>整页标注，点任意字看细部原因</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>界面与交互</h2></div>
+    <p>整页结果沿用你给的那版参考：照片上直接标绿框（值得保留）和红圈（重点修改），下方按编号列出问题；点任意字进入单字详情。</p>
+
+    <div class="screens">
+      <div class="screen-block">
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-top"><b>书法陪练</b><span>曹全碑</span></div>
+            <div class="capture">
+              <div class="shot-frame">
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                <div class="mini-sheet">
+                  <i>供</i><i>養</i><i>生</i><i>孝</i>
+                  <i>文</i><i>事</i><i>季</i><i>怜</i>
+                  <i>之</i><i>不</i><i>繼</i><i>祖</i>
+                </div>
+              </div>
+              <div class="capture-note"><span>◎</span>已找到纸面四角。如果位置不准，拖动四个角点手动校正。</div>
+              <div class="capture-cta">开 始 点 评</div>
+              <div class="recent">
+                <div class="recent-title">最近练习</div>
+                <div class="recent-row"><i>奉</i><span>第 2 张 · 昨天</span><b>76</b></div>
+                <div class="recent-row"><i>心</i><span>第 1 张 · 11 月 28 日</span><b>81</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="caption"><b>① 拍照与校正</b>自动检测模板角标，透视拉正；失败时四角可拖动兜底。</p>
+      </div>
+
+      <div class="screen-block">
+        <div class="phone">
+          <div class="screen">
+            <div class="result">
+              <div class="sheet-wrap">
+                <div class="sheet">
+                  <div class="cell">供<i class="ok">✓</i></div>
+                  <div class="cell">養<i class="num">1</i><i class="ring"></i></div>
+                  <div class="cell">生<i class="num">2</i><i class="ring"></i></div>
+                  <div class="cell">孝<i class="frame"></i></div>
+                  <div class="cell">文</div>
+                  <div class="cell">事<i class="num">3</i></div>
+                  <div class="cell">季</div>
+                  <div class="cell">怜</div>
+                  <div class="cell">之</div>
+                  <div class="cell">不</div>
+                  <div class="cell">繼<i class="num">4</i></div>
+                  <div class="cell">祖<i class="num">5</i></div>
+                </div>
+              </div>
+              <div class="review">
+                <div class="review-head"><b>第 3 张 ·《曹全碑》批注</b><em>82</em></div>
+                <div class="legend"><span><i class="g"></i>绿框：值得保留</span><span><i class="r"></i>红圈：重点修改</span></div>
+                <ul class="notes">
+                  <li><b>1</b><span><b>養</b> · 横画太密，主笔展得偏大</span></li>
+                  <li><b>2</b><span><b>生</b> · 下横末端按笔过重</span></li>
+                  <li><b>3</b><span><b>事</b> · 底部弯钩偏粗、拖长</span></li>
+                  <li><b>4</b><span><b>繼</b> · 右半内部过密</span></li>
+                  <li><b>5</b><span><b>祖</b> · 右部「且」略挤</span></li>
+                </ul>
+                <p class="review-foot">共 20 字 · 4 字值得保留 · 5 字重点修改</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="caption"><b>② 整页批注</b>绿框、红圈、编号直接落在照片上；下方列表按严重度排序。</p>
+      </div>
+
+      <div class="screen-block">
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-top"><b>奉</b><span>fèng · 8 画</span></div>
+            <div class="detail">
+              <div class="detail-head"><b>奉</b><span>撇捺舒展</span><em>74</em></div>
+              <div class="compare">
+                <div class="glyph-box user"><i></i><span>奉</span><small>你的字</small></div>
+                <div class="glyph-box ref"><i></i><span>奉</span><small>原碑</small><i class="heat"></i></div>
+              </div>
+              <div class="bars">
+                <div class="bar"><span>结体</span><i style="--w: 62%"></i><em>62</em></div>
+                <div class="bar mid"><span>笔画</span><i style="--w: 78%"></i><em>78</em></div>
+                <div class="bar"><span>布白</span><i style="--w: 84%"></i><em>84</em></div>
+              </div>
+              <div class="swatches"><span><i class="red"></i>多出的墨</span><span><i class="blue"></i>缺少的位置</span><span><i class="jade"></i>贴合</span></div>
+              <div class="detail-note"><b>横画太密，主笔展得偏大。</b><br />三道横画之间只留了 0.7 倍标准间距；最长横画超出原碑 18%，把字撑满了格子。</div>
+              <div class="detail-note" style="border-left-color: var(--jade);"><b>值得保留：</b>撇捺的收放关系接近原碑，左收右放的势在。</div>
+              <div class="detail-actions"><span>再写一次</span><span>不像我的问题</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="caption"><b>③ 单字详情</b>你的字与原碑并排；可叠合看偏差热力，指标条说明扣分在哪。</p>
+      </div>
+    </div>
+
+    <h3>交互细节</h3>
+    <ul class="plain">
+      <li><b>标注不遮挡。</b>红圈只圈问题区域，编号贴在格子角上；点列表条目时，画面对应位置闪一下并放大。</li>
+      <li><b>结论先行。</b>每个字一句话结论（「横画太密」），详情里再展开依据，避免一上来就是参数。</li>
+      <li><b>可否定。</b>每条批注有「不像我的问题」按钮，反馈用于后续调规则，也让用户有掌控感。</li>
+      <li><b>不保存原图？</b>默认存本地历史，可在设置里一键关闭并清空。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>怎么评：指标与文案</h2></div>
+    <p>评价分三个维度，全部由可测量的图像特征得出；每个汉字另有一份《曹全碑》要点作为基准，避免用通用规则硬套碑帖风格。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>维度</th><th>具体指标</th><th>权重</th><th>能发现的问题</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>结体</b></td>
+            <td class="small">宽高比（曹全碑取扁势）、格内占比、重心偏移、左右/上下部件面积比</td>
+            <td><span class="weight">40%</span></td>
+            <td class="small">字形偏长 / 偏小 / 重心上浮 / 左重右轻</td>
+          </tr>
+          <tr>
+            <td><b>笔画</b></td>
+            <td class="small">墨迹与范字的距离场贴合度、平均笔画粗细、主笔长度、骨架端点与分叉</td>
+            <td><span class="weight">35%</span></td>
+            <td class="small">主笔过长或不够舒展、按笔过重、收笔偏钝、笔画粘连</td>
+          </tr>
+          <tr>
+            <td><b>布白</b></td>
+            <td class="small">九宫格墨量分布、相邻横/竖线间距、部件内部密度</td>
+            <td><span class="weight">25%</span></td>
+            <td class="small">横画太密、内部过密、下部偏挤、四周留白不足</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>批注是怎么写出来的</h3>
+    <p>先算差异图，找出偏差最大的几个区域；再用指标规则命中具体问题；最后用字级要点和通用隶书规则生成一句人话。规则和文案都放在数据文件里，改文案不用改代码。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>判定</th><th>数据条件</th><th>输出文案</th></tr></thead>
+        <tbody>
+          <tr><td>横画太密</td><td class="small">相邻横画墨带间距 &lt; 范字 0.8 倍</td><td>横画太密，主笔展得偏大</td></tr>
+          <tr><td>按笔过重</td><td class="small">笔画末段平均宽度 &gt; 范字 1.3 倍</td><td>下横末端按笔过重</td></tr>
+          <tr><td>收笔偏钝</td><td class="small">末端 20% 的宽度衰减率不足</td><td>横画末端收笔偏钝</td></tr>
+          <tr><td>内部过密</td><td class="small">指定部件区域墨密度 &gt; 范字 1.2 倍</td><td>右半内部过密</td></tr>
+          <tr><td>下部偏挤</td><td class="small">下部区域高度占比 &lt; 范字 0.85 倍</td><td>下部 «貝» 略挤</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>评分门槛</b>
+      <p>每字 0–100：≥ 80 判「值得保留」画绿框；65–79 黄标；&lt; 65 判「重点修改」画红圈。单字低于 60 的，只给一到两条最主要的建议，避免一次改太多。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">05</span><h2>技术方案</h2></div>
+    <p>纯前端，无后端、无账号、无照片上传。图像处理与比对都在浏览器里跑，首屏之后可完全离线。</p>
+
+    <div class="pipe">
+      <div><b>拍照</b>相册 / 相机</div>
+      <div><b>校正</b>角标检测 + 单应变换</div>
+      <div><b>切格</b>按模板定位</div>
+      <div><b>提取墨迹</b>自适应二值化</div>
+      <div><b>特征</b>骨架 + 距离变换</div>
+      <div><b>比对</b>与范字对齐、求偏差</div>
+      <div><b>出结果</b>评分 + 规则 + 叠加</div>
+    </div>
+
+    <h3>关键取舍</h3>
+    <ul class="plain">
+      <li><b>不引入 OpenCV.js。</b>它接近 8MB，手机上首次加载很伤。阈值、连通域、单应变换、细化、距离变换这几件事由 <code>src/cv</code> 下约 600 行自研代码完成。整包（代码 + 840 字形）约 10MB，首屏只取 106KB 的 chars.json，范字图片进入页面时按需加载。</li>
+      <li><b>不做字符识别。</b>模板纸每格对应哪个字是已知的，省掉 OCR 这个最大的不确定源。</li>
+      <li><b>参考字形本地化。</b>《曹全碑》字形、骨架、要点、规则全部预处理好，打进数据文件，运行时不联网。</li>
+      <li><b>照片不上传。</b>处理结果和原图都存在本机 IndexedDB，用户可随时清空。</li>
+    </ul>
+
+    <div class="arch">
+      <div><b>应用层</b><span>Vite + 原生 JavaScript，DOM + Canvas 2D，无 UI 框架</span></div>
+      <div><b>图像层</b><span>自研 CV 模块：灰度、阈值、连通域、单应、细化、距离变换</span></div>
+      <div><b>数据层</b><span>chars.json：849 字全文、840 个 256×256 字形蒙版、240×240 拓本原图、拼音</span></div>
+      <div><b>存储层</b><span>IndexedDB 存练习记录；设置存 localStorage</span></div>
+      <div><b>离线层</b><span>Service Worker + manifest，可添加到主屏，断网可开</span></div>
+      <div><b>部署</b><span>GitHub Pages 静态托管；同一份代码可打包单文件版分享</span></div>
+    </div>
+
+    <h3>性能目标</h3>
+    <ul class="plain">
+      <li>照片降到长边 1800px 处理，单页 20 字在浏览器实测约 0.6 秒；50 字一页仍在一两秒内。</li>
+      <li>首屏只加载约 170KB（代码、样式与 chars.json），范字图片随页面懒加载；无外部字体阻塞，断网用系统宋体兜底。</li>
+      <li>分析过程显示「对齐 → 切字 → 比对」三步进度；图片解码与主线程任务分块执行。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">06</span><h2>内容准备：曹全碑</h2></div>
+    <p>这是项目里最花时间、也最决定质量的部分，需要先做数据再写界面。</p>
+    <ul class="plain">
+      <li><b>字表：</b>不再只做 30 字。全碑 849 字原文已收入，现有 840 个可用字形（0–839）；末九字「中平二年十月丙辰造」所用拓本未收，已在数据里标为缺字。页面按每页 20 / 30 / 50 字自动分页。</li>
+      <li><b>每字数据：</b>256×256 归一化字形蒙版（统一 80% 占格，保证描红与评分同一尺度）、240×240 拓本原图、拼音，以及按字的简体提示文本。字形、蒙版和文字全部存在本机，不联网查询。</li>
+      <li><b>来源：</b>公有领域《曹全碑》拓本扫描，自行切字、去底、归一化；不直接使用有版权的字库字体。拓本第 24–26 页有残损，后段部分范字直接从碑中同字异处取用，页面上已注明。</li>
+      <li><b>模板纸：</b>A4 竖版，168×210mm 书写区，四角 7mm 定位标；格子按字数自动选 3–8 列、尽量接近正方形（20 字 4×5、30 字 5×6、50 字 7×8、最后 40 字一页 6×7）。每格淡印 12–16% 灰范字，可直接描摹或对照临写。</li>
+      <li><b>上传限制：</b>一次处理一页，单页最多 50 字；整页拍照或相册选图均可，照片只在设备上处理。</li>
+      <li><b>扩展方式：</b>新增书体或碑帖 = 新增一份同结构的数据文件 + 一套通用规则，代码不动。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">07</span><h2>实施顺序</h2></div>
+    <div class="flow">
+      <div class="step"><em>M1</em><b>算法原型</b><span>先离线跑通 5 个字的校正、切格、比对与评分</span></div>
+      <div class="step"><em>M2</em><b>整页流程</b><span>模板纸、拍照校正、整页结果与标注</span></div>
+      <div class="step"><em>M3</em><b>详情与规则</b><span>单字对比、热力图、30 字规则库与文案</span></div>
+      <div class="step"><em>M4</em><b>移动与离线</b><span>真机适配、PWA、历史记录与设置</span></div>
+    </div>
+    <p class="sec-note">M1 是风险最大的部分：如果真机照片上的评分效果不达预期，先调算法和模板，再往下做界面。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">08</span><h2>风险与取舍</h2></div>
+    <ul class="plain">
+      <li><b>评价准确性的天花板。</b>几何方法能可靠判断大小、比例、疏密、主笔、偏差位置；判断不了笔法。所以文案只说结构，不用「气韵」「功力」这类词。</li>
+      <li><b>光照和纸张。</b>模板角标 + 自适应阈值 + 手动校正兜底；拍歪、背光时给出明确的重拍提示。</li>
+      <li><b>规则需要真样本调。</b>先用 30–50 张真实练字照片校准阈值，否则会出现「每张都 85 分」的敷衍感。</li>
+      <li><b>版权。</b>拓本自行矢量化；用户照片只存本地。</li>
+      <li><b>期望管理。</b>定位是「结构陪练」，页面上明确说明它不能替代老师对笔法的判断。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">09</span><h2>已拍板</h2></div>
+    <div class="decisions">
+      <div class="decision">
+        <em>1</em>
+        <div>
+          <b>首版是否用模板纸？</b>
+          <p><span class="rec">已拍板：用。</span>模板纸让校正、切字、字序映射几乎零错误；自由拍摄留到 v2。代价是用户要先打印一张纸。</p>
+        </div>
+      </div>
+      <div class="decision">
+        <em>2</em>
+        <div>
+          <b>要不要留「AI 深度点评」入口？</b>
+          <p><span class="rec">已拍板：保留，默认关闭。</span>接入火山方舟（豆包）视觉模型，API Key 由用户在设置里自填，只存本机 localStorage；只有用户主动点「AI 点评」时，才把这一格的字图发到方舟接口。不填 Key 时全部评价仍在本地完成。</p>
+        </div>
+      </div>
+      <div class="decision">
+        <em>3</em>
+        <div>
+          <b>首版做 30 字，还是直接铺《曹全碑》全文？</b>
+          <p><span class="rec">已拍板：直接铺全碑。</span>现有 840 个字形覆盖全部正文（末九字缺范字），数据结构按全碑设计；后续换帖或补字只加数据，代码不动。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>书法陪练 · InkMate ／ v1 已实现</span>
+    <span class="seal-mark">墨</span>
+  </footer>
+</div>
