@@ -1,0 +1,21 @@
+{
+  "name": "caoquanbei-calligraphy-critic",
+  "displayName": "曹全碑书法陪练",
+  "version": "1.0.0",
+  "language": "zh-CN",
+  "task": "Recognize handwritten Chinese characters in uploaded practice photos, confirm uncertainty, and critique visible form using Cao Quan Bei clerical-script principles.",
+  "platforms": ["ChatGPT Custom GPT", "Doubao Agent", "Coze Workflow", "Claude Code Skill", "Universal Vision Prompt"],
+  "rubric": {
+    "structure": 30,
+    "strokeShape": 30,
+    "whitespace": 20,
+    "caoQuanBeiStyle": 20
+  },
+  "dataset": {
+    "sourceTextCharacters": 849,
+    "glyphOccurrences": 840,
+    "uniqueCharacters": 519,
+    "atlasPages": 15
+  },
+  "privacy": "The skill runs inside the selected AI platform. User images are handled according to that platform's policies; this package contains no API keys and runs no external service."
+}
