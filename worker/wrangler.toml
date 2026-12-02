@@ -1,0 +1,21 @@
+name = "inkmate-ai-gateway"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# Comma-separated production origins. Add localhost only while developing.
+ALLOWED_ORIGINS = "https://lshu7.github.io,http://127.0.0.1:5178"
+ARK_URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+# Set ARK_MODEL to a current vision-capable endpoint ID in the Cloudflare dashboard.
+ARK_MODEL = ""
+
+[[ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+# Set the secret with: npx wrangler secret put ARK_API_KEY

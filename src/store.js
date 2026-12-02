@@ -30,9 +30,11 @@ function tx(mode) {
 
 export function stripCell(c) {
   return {
-    i: c.i, rect: c.rect, empty: c.empty, score: c.score, subs: c.subs,
-    metrics: c.metrics, issues: c.issues, verdict: c.verdict,
-    positive: c.positive, region: c.region,
+    i: c.i, id: c.id, rect: c.rect, score: c.score, subs: c.subs,
+    issues: c.issues, verdict: c.verdict, positive: c.positive, region: c.region,
+    strength: c.strength, issue: c.issue, aiConfidence: c.aiConfidence,
+    recognitionConfidence: c.recognitionConfidence, candidates: c.candidates,
+    referenceType: c.referenceType,
     meta: { i: c.meta.i, char: c.meta.char, pinyin: c.meta.pinyin },
   };
 }

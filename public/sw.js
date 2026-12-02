@@ -1,8 +1,7 @@
-// Offline shell + on-demand caching for the local glyph dataset.
-// The app is fully client-side, so a cache-first strategy is safe: new builds
-// are picked up by bumping CACHE and skipping waiting.
+// Offline shell and local glyph caching. AI analysis itself requires a network
+// connection; saved practice history remains available offline.
 
-const CACHE = 'inkmate-v1';
+const CACHE = 'inkmate-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
