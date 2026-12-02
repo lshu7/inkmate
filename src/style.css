@@ -195,6 +195,11 @@ h1, h2, h3, p { margin: 0; }
   background: linear-gradient(180deg, rgba(242, 233, 217, 0), var(--paper) 38%);
 }
 .sticky-actions .btn { flex: 1; }
+body.no-tabs .sticky-actions {
+  bottom: 0;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+body.no-tabs #app { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
 /* ---------- home ---------- */
 .hero { padding: 14px 0 8px; }
@@ -285,7 +290,25 @@ h1, h2, h3, p { margin: 0; }
 .sheet-preview .pv-head b { color: #3b3229; font-size: clamp(9px, 2.2vw, 13px); letter-spacing: 0.16em; }
 .sheet-preview .pv-grid { position: absolute; }
 .sheet-preview .pv-cell { position: absolute; border: 1px solid #d8ccb8; }
+.sheet-preview .pv-cell.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border-radius: 3px;
+  background: linear-gradient(100deg, rgba(120, 100, 70, .04), rgba(120, 100, 70, .13), rgba(120, 100, 70, .04));
+  background-size: 220% 100%;
+  animation: glyph-shimmer 1.15s linear infinite;
+}
+@keyframes glyph-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sheet-preview .pv-cell.is-loading::after { animation: none; }
+}
 .sheet-preview .pv-cell img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; opacity: .18; filter: grayscale(1); }
+.sheet-preview .pv-foot {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  color: #8a7b68; font-size: clamp(6.5px, 1.5vw, 9.5px);
+  letter-spacing: 0.08em; white-space: nowrap;
+}
 .sheet-preview .pv-mark { position: absolute; background: #17110c; }
 .sheet-preview .pv-mark::after { content: ""; position: absolute; inset: 30%; background: #fffdf7; }
 .sheet-preview-note { margin-top: 10px; color: var(--muted); font-size: 10.5px; line-height: 1.6; }

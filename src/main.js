@@ -58,6 +58,7 @@ function show(view) {
   $$('.tabbar button').forEach((b) => b.classList.toggle('active', b.dataset.tab === view));
   const showTabs = ['home', 'history', 'settings'].includes(view);
   $('#tabbar').hidden = !showTabs;
+  document.body.classList.toggle('no-tabs', !showTabs);
   window.scrollTo({ top: 0, behavior: 'auto' });
   syncSheetPill();
   if (view === 'capture') syncCaptureSub();
@@ -256,6 +257,7 @@ async function buildSheetDom(host, mode) {
     const r = cellRectMm(seg.length, i);
     const d = document.createElement('div');
     d.className = cellCls;
+    if (mode !== 'print') d.classList.add('is-loading');
     applyBox(d, r.x, r.y, r.w, r.h, mode);
     host.appendChild(d);
     cells.push({ d, i });
@@ -271,10 +273,12 @@ async function buildSheetDom(host, mode) {
     try {
       const url = await glyphInkDataUrl(seg[i].i);
       const img = document.createElement('img');
+      img.onload = () => d.classList.remove('is-loading');
+      img.onerror = () => d.classList.remove('is-loading');
       img.src = url;
       img.alt = '';
       d.appendChild(img);
-    } catch { /* a missing glyph should not block the sheet */ }
+    } catch { /* a missing glyph should not block the sheet */ d.classList.remove('is-loading'); }
   }));
 }
 
