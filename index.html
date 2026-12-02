@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2e9d9" />
+    <meta name="description" content="书法陪练 InkMate：本地整理练字照片并编号，免费发给豆包按《曹全碑》风格逐字点评。" />
+    <title>书法陪练 · InkMate</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b0392c'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23f4ead8' font-family='serif'%3E墨%3C/text%3E%3C/svg%3E" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-DOD9dB_3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bt_WSRPy.css">
+  </head>
+  <body>
+    <main id="app">
+      <header class="topbar">
+        <button class="brand" id="brand-home" type="button" aria-label="回到首页">
+          <span class="seal" aria-hidden="true">墨</span>
+          <span class="brand-text"><strong>书法陪练</strong><small>InkMate ·《曹全碑》</small></span>
+        </button>
+        <button class="icon-btn" id="btn-settings" type="button" aria-label="设置">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L15 3.4h-4l-.3 2.6a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.3 2.6h4l.3-2.6a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+
+      <div class="view-stack">
+        <section class="view" id="view-home" data-view="home">
+          <div class="hero">
+            <p class="kicker">免费优先 · 曹全碑风格评价</p>
+            <h1>先把字整理清楚，<br /><em>免费</em>发给豆包点评。</h1>
+            <p class="lede">不用专用模板，也不用黑色角标。InkMate 在手机本地找字、放大并编号，再通过系统分享菜单交给豆包识字和评价。</p>
+            <div class="hero-actions primary-flow">
+              <button class="btn primary" id="btn-free-home" type="button">免费整理后发豆包</button>
+              <button class="btn" id="btn-ai-home" type="button">自动 AI 批改</button>
+            </div>
+            <p class="hero-note">免费模式不上传到 InkMate · 一次一页 · 最多 50 字</p>
+          </div>
+
+          <div class="privacy-card free">
+            <b>免费模式怎么工作</b>
+            <p>照片处理、找字和编号都在本机完成。点击分享后，由你在系统分享菜单中选择豆包；点评结果留在豆包里，不会自动回填到 InkMate。</p>
+          </div>
+
+          <div class="recent-block" id="recent-block" hidden>
+            <div class="block-head"><h2>最近练习</h2><button class="text-btn" id="btn-all-history" type="button">全部</button></div>
+            <div class="recent-list" id="recent-list"></div>
+          </div>
+
+          <div class="how-block">
+            <h2>怎么用</h2>
+            <ol class="steps">
+              <li><b>上传</b><span>选择一张已经写好的整页照片，格纸或白纸都可以。</span></li>
+              <li><b>确认</b><span>本地自动框字；点框可删除误选，拖动可补上漏字。</span></li>
+              <li><b>分享</b><span>生成带编号的清晰点评图和提示词，在系统分享菜单中选择豆包。</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="view" id="view-capture" data-view="capture" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="home" aria-label="返回">←</button>
+            <div><h1>上传练字照片</h1><p>不需要定位标。纸面尽量拍正、清楚、无强反光，单页最多 50 字。</p></div>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept="image/*" hidden />
+            <div class="dropzone-inner">
+              <div class="drop-icon" aria-hidden="true"><svg viewBox="0 0 48 32" width="46" height="32"><rect x="1" y="1" width="46" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="16" r="3" fill="currentColor"/></svg></div>
+              <p><b>拍照</b>或从相册选一页</p>
+              <span>支持 JPG / PNG / 手机相册图片</span>
+              <div class="drop-actions"><button class="btn primary" id="btn-pick-camera" type="button">打开相机</button><button class="btn" id="btn-pick-album" type="button">从相册选</button></div>
+            </div>
+          </div>
+
+          <div class="capture-stage" id="capture-stage" hidden>
+            <div class="free-photo" id="photo-wrap"><img id="photo-img" alt="待处理的练字页" /></div>
+            <p class="detect-status ok">照片已准备好，不要求固定位置、字序或黑色角标。</p>
+            <div class="capture-choice free-choice">
+              <button class="btn primary" id="btn-free-prepare" type="button">免费整理字框</button>
+              <span>照片只在本机处理，下一步确认字框后发给豆包。</span>
+            </div>
+            <div class="capture-choice ai-choice">
+              <button class="btn" id="btn-analyze" type="button">自动 AI 批改</button>
+              <span>需要配置方舟服务，结果会自动回填到 InkMate。</span>
+              <label class="consent"><input id="ai-consent" type="checkbox" /><span>我知道照片会发送给 AI 服务。</span></label>
+            </div>
+            <div class="view-actions"><button class="btn ghost" id="btn-repick" type="button">重选照片</button></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-free-confirm" data-view="free-confirm" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="capture" aria-label="返回">←</button>
+            <div><h1>确认每个字的位置</h1><p>点已有框可删除；点“补框”后，在漏掉的字上拖出矩形。</p></div>
+            <div class="box-count"><b id="free-box-count">0</b><span>个字框</span></div>
+          </div>
+          <div class="box-toolbar">
+            <label class="field"><span>阅读顺序</span><select id="free-order"><option value="horizontal">横排：从左到右</option><option value="vertical">竖排：从右到左</option></select></label>
+            <button class="btn" id="btn-redetect" type="button">重新检测</button>
+            <button class="btn" id="btn-add-box" type="button">补框</button>
+          </div>
+          <div class="box-editor" id="box-editor">
+            <canvas id="box-canvas"></canvas>
+            <svg id="box-overlay" preserveAspectRatio="none"></svg>
+          </div>
+          <p class="editor-hint" id="editor-hint">绿色框会进入点评图。误框直接点一下删除。</p>
+          <div class="view-actions sticky-actions"><button class="btn" id="btn-free-back" type="button">换照片</button><button class="btn primary" id="btn-compose-review" type="button">生成豆包点评图</button></div>
+        </section>
+
+        <section class="view" id="view-free-share" data-view="free-share" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="free-confirm" aria-label="返回">←</button>
+            <div><h1>已整理好，可以发豆包</h1><p>点评图包含原始整页和带编号单字，便于豆包逐个对应。</p></div>
+          </div>
+          <div class="share-preview"><canvas id="share-canvas"></canvas></div>
+          <label class="field prompt-field"><span>同时发给豆包的提示词</span><textarea id="share-prompt" rows="10" readonly></textarea></label>
+          <div class="share-guide" id="share-guide"><b>推荐操作</b><span>先复制提示词，再点“分享点评图”，在系统菜单中选择豆包并粘贴提示词。</span></div>
+          <div class="share-actions">
+            <button class="btn" id="btn-copy-prompt" type="button">复制提示词</button>
+            <button class="btn primary" id="btn-share-doubao" type="button">分享点评图</button>
+            <button class="btn" id="btn-save-review" type="button">保存点评图</button>
+            <a class="btn link-btn" id="btn-open-doubao" href="https://www.doubao.com/chat/" target="_blank" rel="noopener noreferrer">打开豆包网页版</a>
+          </div>
+          <p class="share-note" id="share-note"></p>
+        </section>
+
+        <section class="view analyzing" id="view-analyzing" data-view="analyzing" hidden>
+          <div class="analyze-inner">
+            <div class="ink-loader" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h1 id="analyze-title">正在整理照片</h1>
+            <p id="analyze-sub">接下来识别字形并逐字评价</p>
+            <div class="progress"><i id="analyze-bar"></i></div>
+            <button class="text-btn cancel-analysis" id="btn-cancel-analysis" type="button">取消</button>
+          </div>
+        </section>
+
+        <section class="view" id="view-result" data-view="result" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="home" aria-label="返回">←</button>
+            <div><h1 id="result-title">AI 逐字批注</h1><p id="result-sub">正在整理结果</p></div>
+            <div class="result-score" id="result-score"><b>--</b><span>总评</span></div>
+          </div>
+          <div class="result-legend">
+            <span><i class="lg good"></i>80+ 值得保留</span><span><i class="lg mid"></i>65–79 还能更好</span><span><i class="lg low"></i>低于 65 重点改</span><span><i class="lg uncertain"></i>? 识别待确认</span>
+          </div>
+          <div class="result-sheet"><canvas id="result-canvas" aria-label="AI 识别与批注结果"></canvas><div class="result-overlay" id="result-overlay"></div></div>
+          <div class="notes-block">
+            <div class="block-head"><h2>逐字结果</h2><span class="notes-count" id="notes-count"></span></div>
+            <ol class="notes" id="notes"></ol>
+            <p class="empty-note" id="result-empty" hidden>没有识别到可评价的手写汉字。请换一张更清楚、字更大的照片。</p>
+          </div>
+          <div class="view-actions sticky-actions"><button class="btn" id="btn-result-home" type="button">回首页</button><button class="btn primary" id="btn-result-new" type="button">再传一页</button></div>
+        </section>
+
+        <section class="view" id="view-detail" data-view="detail" hidden>
+          <div class="view-head">
+            <button class="back-btn" type="button" data-back="result" aria-label="返回">←</button>
+            <div><h1><span id="detail-char">字</span><small id="detail-meta">AI 识别</small></h1><p id="detail-verdict">正在读取评价</p></div>
+            <div class="result-score" id="detail-score"><b>--</b><span>单字</span></div>
+          </div>
+
+          <div class="recognition-card" id="recognition-card">
+            <div><b>AI 识别为「<span id="recognized-char">字</span>」</b><small id="recognition-confidence">置信度 --</small></div>
+            <button class="text-btn" id="btn-correct-char" type="button">识别错了</button>
+          </div>
+          <form class="correction-box" id="correction-box" hidden>
+            <label class="field"><span>改成正确的一个汉字</span><input id="correct-char-input" type="text" inputmode="text" maxlength="2" autocomplete="off" /></label>
+            <div class="candidate-list" id="candidate-list"></div>
+            <div class="correction-actions"><button class="btn" id="btn-cancel-correction" type="button">取消</button><button class="btn primary" type="submit">确认并重评</button></div>
+          </form>
+
+          <div class="compare">
+            <figure class="glyph-box"><canvas id="detail-user" width="300" height="300"></canvas><figcaption>你的字</figcaption></figure>
+            <figure class="glyph-box"><canvas id="detail-ref" width="300" height="300"></canvas><figcaption id="detail-ref-caption">原碑同字</figcaption></figure>
+            <figure class="glyph-box" id="detail-heat-box" hidden><canvas id="detail-heat" width="300" height="300"></canvas><figcaption>本地叠合偏差（辅助）</figcaption></figure>
+          </div>
+          <div class="heat-legend" id="heat-legend" hidden><span><i class="red"></i>多出的墨</span><span><i class="blue"></i>缺少的位置</span><span><i class="jade"></i>贴合</span></div>
+
+          <div class="bars" id="detail-bars">
+            <div class="bar"><span>结体</span><i><b></b></i><em>--</em></div>
+            <div class="bar"><span>笔画</span><i><b></b></i><em>--</em></div>
+            <div class="bar"><span>布白</span><i><b></b></i><em>--</em></div>
+            <div class="bar"><span>曹碑风格</span><i><b></b></i><em>--</em></div>
+          </div>
+          <div class="reference-note" id="reference-note"></div>
+          <div class="detail-notes" id="detail-notes"></div>
+          <div class="detail-actions"><button class="btn" id="btn-detail-heat" type="button">叠合偏差</button><button class="btn ghost" id="btn-detail-flag" type="button">这条评价不准确</button></div>
+        </section>
+
+        <section class="view" id="view-history" data-view="history" hidden>
+          <div class="view-head"><div><h1>练习记录</h1><p>照片与评价结果保存在这台设备上。</p></div></div>
+          <div class="history-list" id="history-list"></div>
+          <p class="empty-note" id="history-empty" hidden>还没有记录。选择一页写好的字开始试用。</p>
+        </section>
+
+        <section class="view" id="view-settings" data-view="settings" hidden>
+          <div class="view-head"><button class="back-btn" type="button" data-back="home" aria-label="返回">←</button><div><h1>设置</h1><p>正式版通过安全网关调用 AI；开发测试也可以使用自己的方舟 Key。</p></div></div>
+          <div class="setting-block">
+            <h2>AI 服务</h2>
+            <p class="setting-desc" id="ai-service-status">正在检查配置</p>
+            <label class="field"><span>安全网关地址（正式使用）</span><input id="set-gateway" type="url" autocomplete="off" placeholder="https://your-worker.example.com/api/analyze" /></label>
+          </div>
+          <details class="setting-block dev-settings">
+            <summary>开发测试：直接连接火山方舟</summary>
+            <p class="setting-desc">仅用于本机测试。Key 只保存在当前浏览器，不会写进源码。设置网关后将优先使用网关。</p>
+            <label class="field"><span>API Key</span><input id="set-ark-key" type="password" autocomplete="off" placeholder="ark-..." /></label>
+            <label class="field"><span>视觉模型 / 推理接入点</span><input id="set-ark-model" type="text" autocomplete="off" placeholder="填写支持图片理解的 endpoint ID" /></label>
+            <label class="field"><span>方舟接口地址</span><input id="set-ark-url" type="url" autocomplete="off" value="https://ark.cn-beijing.volces.com/api/v3/chat/completions" /></label>
+          </details>
+          <button class="btn primary settings-save" id="btn-save-settings" type="button">保存 AI 设置</button>
+
+          <div class="setting-block"><h2>本地数据</h2><p class="setting-desc">历史记录含压缩照片和 AI 结果，保存在 IndexedDB；清除后不可恢复。</p><button class="btn danger" id="btn-clear-data" type="button">清空全部练习记录</button></div>
+          <div class="setting-block about"><h2>关于与隐私</h2><p class="setting-desc">书法陪练 InkMate · 免费分享优先版<br />范字取自《曹全碑》拓本，共收 840 个字形。免费模式的框字、编号和点评图生成全部在本机完成；只有你主动从系统分享菜单选择豆包后，图片才会交给豆包。自动 AI 模式会把照片发送给所配置的 AI 服务。练习历史只存在当前设备。</p></div>
+        </section>
+      </div>
+
+      <nav class="tabbar" id="tabbar" aria-label="主导航"><button type="button" data-tab="home" class="active"><span>练习</span></button><button type="button" data-tab="history"><span>记录</span></button><button type="button" data-tab="settings"><span>设置</span></button></nav>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
