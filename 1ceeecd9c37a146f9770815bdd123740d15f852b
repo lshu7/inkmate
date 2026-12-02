@@ -1,0 +1,20 @@
+src/main.js
+  s_ccb54f8b89198e::t_999a21f837db22 969
+  s_ccb54f8b89198e::t_e561f75e061d87 819-836
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "1ceeecd9c37a146f9770815bdd123740d15f852b",
+  "prompts": {},
+  "sessions": {
+    "s_ccb54f8b89198e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32f497dc-8458-4fc2-9b6e-d5a47a2505ed",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Coco Shu <like.shu@trip.com>"
+    }
+  }
+}

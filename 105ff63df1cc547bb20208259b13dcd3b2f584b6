@@ -1,0 +1,19 @@
+public/data/chars.json
+  s_ccb54f8b89198e::t_746686e745da20 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "105ff63df1cc547bb20208259b13dcd3b2f584b6",
+  "prompts": {},
+  "sessions": {
+    "s_ccb54f8b89198e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32f497dc-8458-4fc2-9b6e-d5a47a2505ed",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Coco Shu <like.shu@trip.com>"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+assets/index-BNxIErug.js
+  s_ccb54f8b89198e::t_dc317752c3b8a5 1-15
+assets/index-WlvHdXBS.css
+  s_ccb54f8b89198e::t_4972125f40fd46 1
+data/chars.json
+  s_ccb54f8b89198e::t_dc4669e8c70dff 1
+index.html
+  s_ccb54f8b89198e::t_3a3d8fbfc7ad60 1-338
+manifest.webmanifest
+  s_ccb54f8b89198e::t_38bfde559b3463 1-32
+sw.js
+  s_ccb54f8b89198e::t_44cc9f29b29bd8 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "8989f627c07840d1add00893eb9b38d8a8845f94",
+  "prompts": {},
+  "sessions": {
+    "s_ccb54f8b89198e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32f497dc-8458-4fc2-9b6e-d5a47a2505ed",
+        "model": "unknown"
+      },
+      "human_author": "Coco Shu <like.shu@trip.com>"
+    }
+  }
+}
