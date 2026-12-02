@@ -1,0 +1,52 @@
+skill-pack/knowledge/rubric.md
+  s_ccb54f8b89198e::t_1be39a6be5d1f6 1-78
+skill-pack/knowledge/style-guide.md
+  s_ccb54f8b89198e::t_34d79f0ce2dc37 1-56
+skill-pack/knowledge/photo-guide.md
+  s_ccb54f8b89198e::t_b56331c81f1988 1-11
+skill-pack/platforms/doubao-agent.md
+  s_ccb54f8b89198e::t_e65b3bb2df3da4 1-68
+skill-pack/knowledge/caoquanbei-character-index.csv
+  s_ccb54f8b89198e::t_55e4248813bd18 1-520
+skill-pack/README.md
+  s_ccb54f8b89198e::t_6b2917e5587fca 57
+  s_ccb54f8b89198e::t_d6676970f50d63 1-56,58-94
+skill-pack/tools/build_atlas.py
+  s_ccb54f8b89198e::t_c8a7ae8632587e 1-102
+skill-pack/knowledge/output-format.md
+  s_ccb54f8b89198e::t_00c3149b8cc3c4 1-69
+skill-pack/platforms/claude-code/SKILL.md
+  s_ccb54f8b89198e::t_385cd006c35876 1-28
+skill-pack/knowledge/caoquanbei-full-text.txt
+  s_ccb54f8b89198e::t_55e4248813bd18 1-4
+skill-pack/core-instructions.md
+  s_ccb54f8b89198e::t_c46177ed8619e1 1-101
+skill-pack/platforms/universal-prompt.md
+  s_ccb54f8b89198e::t_e2821ec0b02c41 1-27
+skill-pack/platforms/chatgpt-custom-gpt.md
+  s_ccb54f8b89198e::t_cb1a46c713b765 1-71
+skill-pack/manifest.json
+  s_ccb54f8b89198e::t_e61153eb1dea5e 1-21
+skill-pack/platforms/coze-workflow.md
+  s_ccb54f8b89198e::t_e050877f94c83f 1-77
+.claude/skills/caoquanbei-critic/SKILL.md
+  s_ccb54f8b89198e::t_4f2f19dede6982 1-35
+README.md
+  s_ccb54f8b89198e::t_ced59d749270a2 1,3,5,7,9,11-16,18,20-24,26,28,30,32,34,36,39-41,44,46,48-52,54,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "20a275c823d1ea76cac7c7f51a026635cb986d38",
+  "prompts": {},
+  "sessions": {
+    "s_ccb54f8b89198e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32f497dc-8458-4fc2-9b6e-d5a47a2505ed",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Coco Shu <like.shu@trip.com>"
+    }
+  }
+}
